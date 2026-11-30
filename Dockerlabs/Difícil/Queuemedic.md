@@ -23,9 +23,11 @@ es un panel de login básico. Podemos probar inyecciones SQL pero no son exitosa
 ![imagen](assets/medic-src.png)
 
 registration.php
+
 ![imagen](assets/medic-register.png)
 
  patient_side.php
+ 
  ![imagen](assets/medic-patient.png)
  
  registrémonos en la primera ruta
