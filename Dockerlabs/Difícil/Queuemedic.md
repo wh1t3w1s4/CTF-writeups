@@ -50,9 +50,11 @@ apliquemos fuzzing de directorios para ver si encontramos más rutas
 vemos muchas rutas, entre las que inmediatamente destacan /backup y /db. Accedamos
 
 ![imagen](assets/medic-backup.png)
+
 vamos a descargar ese comprimido a nuestro equipo. 
 
 ![imagen](assets/medic-db.png)
+
 haremos lo mismo con este archivo de base de datos
 
 extraemos primero el backup.zip en una carpeta llamada backup:
@@ -214,7 +216,7 @@ debido a que tenemos el nombre y apellido del usuario jessica, cuyo hash tenemos
 
 clonamos el repositorio
 ```
-❯git clone https://github.com/urbanadventurer/username-anarchy.git
+❯ git clone https://github.com/urbanadventurer/username-anarchy.git
 ```
 y ejecutamos el script principal con el nombre y apellido 
 ```
@@ -260,7 +262,7 @@ Una búsqueda en searchsploit devuelve un script
 Clinic Queuing System 1.0 - RCE                                       | php/webapps/52008.py
 ---------------------------------------------------------------------- ------------------------------
 ```
-se hace referencia a los CVEs CVE-2024-0264 y CVE-2024-0265. Sin embargo, es probable que el script no nos funcione correctamente. Vamos a clonar este repositorio <insertar enlace>, que es una mejora propia del script original. https://github.com/wh1t3w1s4/CVE-2024-0264-PoC
+se hace referencia a los CVEs CVE-2024-0264 y CVE-2024-0265. Sin embargo, es probable que el script no nos funcione correctamente. Vamos a clonar [este](https://github.com/wh1t3w1s4/CVE-2024-0264-PoC) repositorio, que es una mejora propia del script original. 
 ```
 ❯ git clone https://github.com/wh1t3w1s4/CVE-2024-0264-PoC
 ```
