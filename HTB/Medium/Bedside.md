@@ -68,6 +68,7 @@ Logramos esto fuzzeando por cabeceras, con el parámetro -H (header) además de 
 ```
 
 ![imagen](assets/bedside-vhosterr.png)
+
 vemos que salen todos los resultados "válidos", aunque solo es ruido. Podemos filtrarlo añadiendo el argumento -fw 21 a nuestro comando. Esto filtrará aquellas respuestas con 21 palabras. 
 
 una vez hecho este filtro deberíamos encontrar un único subdominio: research. 
