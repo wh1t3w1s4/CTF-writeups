@@ -21,7 +21,7 @@ PORT   STATE SERVICE REASON
 ```
 
 dos puertos abiertos: 22/SSH y 80/HTTP. 
-Vamos a lanzar los scripts básicos de nmap con el argumento -sC y tratemos de detectar la versión para cada servicio con -sV. Además lo exportaremos en el formato nativo de nmap al archivo `scriptsVersion`
+Vamos a lanzar los scripts básicos de nmap con el argumento `-sC` y tratemos de detectar la versión para cada servicio con `-sV`. Además lo exportaremos en el formato nativo de nmap al archivo `scriptsVersion`
 ```
 nmap -sCV -p22,80 -T4 10.129.248.191 -oN scriptsVersion
 ```
@@ -46,7 +46,7 @@ ahora sí, entramos
 ![imagen](assets/bedside-front.png)
 
 
-parece una página estática (las rutas llevan a bedside.htb/#ruta). Revisamos el código fuente con Ctrl + u, pero este no revela nada descriptivo, igual con whatweb, el equivalente a la extensión de navegador Wappalyzer, pero para consola.
+parece una página estática (las rutas llevan a `bedside.htb/#ruta`). Revisamos el código fuente con `Ctrl + u`, pero este no revela nada descriptivo, igual con whatweb, el equivalente a la extensión de navegador Wappalyzer, pero para consola.
 ```
 ❯ whatweb bedside.htb
 http://bedside.htb [200 OK] Apache[2.4.68], Country[RESERVED][ZZ], Email[contact@bedside.htb], HTML5, HTTPServer[Debian Linux][Apache/2.4.68 (Debian)], IP[10.129.248.191], Title[Bedside Clinic - bedside.htb]
@@ -56,7 +56,7 @@ vamos a realizar fuzzing, para descubrir posibles rutas en la web, en este caso 
 ```
 ❯ ffuf -c -ic -w /usr/share/seclists/Discovery/Web-Content/DirBuster-2007_directory-list-2.3-medium.txt -u http://bedside.htb/FUZZ -e .php,.html,.txt,.zip -t 200
 ```
-el parámetro -c muestra el outpur colorizado, el -ic ignora las líneas del wordlist que empiezan por #, útil para evitar ruido con las wordlists de Seclists, con -w indicamos el diccionario de palabras que sustituimos en el placeholder FUZZ, justo en el campo de la URL, -u. Por último el parámetro -e indica extensiones que queremos fuzzear y el -t dicta el número de threads paralelos en el ataque de reconocimiento, en este caso 200.
+el parámetro `-c` muestra el output colorizado, el `-ic` ignora las líneas del wordlist que empiezan por #, útil para evitar ruido con las wordlists de Seclists, con -w indicamos el diccionario de palabras que sustituimos en el placeholder `FUZZ`, justo en el campo de la URL, `-u`. Por último el parámetro `-e` indica extensiones que queremos fuzzear y el `-t` dicta el número de threads paralelos en el ataque de reconocimiento, en este caso 200.
 
 ![imagen](assets/bedside-fuzz.png)
 
@@ -69,7 +69,7 @@ Logramos esto fuzzeando por cabeceras, con el parámetro -H (header) además de 
 
 ![imagen](assets/bedside-vhosterr.png)
 
-vemos que salen todos los resultados "válidos", aunque solo es ruido. Podemos filtrarlo añadiendo el argumento -fw 21 a nuestro comando. Esto filtrará aquellas respuestas con 21 palabras. 
+vemos que salen todos los resultados "válidos", aunque solo es ruido. Podemos filtrarlo añadiendo el argumento `-fw 21` a nuestro comando. Esto filtrará aquellas respuestas con 21 palabras. 
 
 una vez hecho este filtro deberíamos encontrar un único subdominio: research. 
 
@@ -95,7 +95,7 @@ Intentemos sacar más información de la tecnología que usa este subdominio
 
 http://research.bedside.htb [200 OK] Apache[2.4.68], Country[RESERVED][ZZ], HTML5, HTTPServer[Debian Linux][Apache/2.4.68 (Debian)], IP[10.129.248.191], Title[Bedside Research Portal - research.bedside.htb], X-Powered-By[pdfminer.six]
 ```
-Esta vez sí muestra datos interesantes: La cabecera `X-Powered-By: pdfminer.six`, también visible con curl -I
+Esta vez sí muestra datos interesantes: La cabecera `X-Powered-By: pdfminer.six`, también visible con `curl -I`
 
 ![imagen](assets/bedside-curl.png)
 
